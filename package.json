@@ -1,0 +1,15 @@
+{
+  "name": "war-word-battle",
+  "version": "7.0.0",
+  "private": true,
+  "description": "War Word Battle V7 — AI Bot, AI Tutor, premium design",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

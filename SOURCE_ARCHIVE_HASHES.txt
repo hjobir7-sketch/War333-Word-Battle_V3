@@ -1,0 +1,6 @@
+# Source archive SHA-256 manifest
+
+Files below are preserved byte-for-byte from the supplied source archives.
+4436c8d99e4b60320eb7e569219ebd26ecf98582ef03335325ac1a8c3c3783aa  backups/source_archives/War_Word_Battle_V8_8_2_Image_Fix_original.zip
+d75b9a261697a30fa2f46f27978d33da72d1be2c9edcb34adb98a33fc966ffa6  backups/source_archives/War_Word_Battle_V8_8_3_AI_Dost_original.zip
+a2448322b2242077c5fa526b2515ce6c6a8db165da49cef67af2b61acc860fcc  backups/source_archives/War_Word_Battle_V8_8_4_Groq_AI_Dost_original.zip

@@ -1,0 +1,17 @@
+# Bug Register — Phase 0 статик топилмалар
+
+| ID | Priority | File / line | Топилма | Таъсир | Таклиф қилинган чора | Тест сценарийси |
+|---|---|---|---|---|---|---|
+| WWB-001 | P1 | `server.js:335-350` | WebSocket connection учун explicit authentication/identity check кўринмади | Номаълум client room'ларга уланиш ёки номи билан қатнашиш хавфи | Signed session / Telegram initData validation; handshake authorization | Authсиз join рад этилиши; expired/forged initData рад этилиши |
+| WWB-002 | P1 | `server.js:72-119`, `121-181`, `24-70` | AI endpoint'ларда IP/user rate limit, per-user quota ва provider timeout аниқланмади | AI abuse ва API харажати назоратсиз ўсиши мумкин | Rate limit, quota, AbortSignal timeout, retry policy ва spend cap | 429, timeout, upstream 5xx, quota exceeded |
+| WWB-003 | P1 | `server.js:193-451`; `index.html:2356` | Telegram UI `initDataUnsafe` маълумотидан фойдаланади, лекин backend signature verification топилмади | Client identity spoofing хавфи | Backend'да Telegram HMAC/hash ва auth_date текшируви | Tampered/expired initData reject; valid data pass |
+| WWB-004 | P1 | `index.html:864-1002`; `server.js:248-260`, `425-449` | Browser state localStorage'да; server authoritative user/reward ledger далили йўқ | Қурилмалар ўртасида синхронлаш ва cheat resistance чекланган бўлиши мумкин | Аввал schema/design; кейин opt-in migration ва server-side ledger | LocalStorage balance manipulation; duplicate reward; multi-device consistency |
+| WWB-005 | P1 | `server.js:193-451` | WebSocket reconnect, room ownership ва connection recovery тўлиқ синовдан ўтмаган | Disconnect/restart вақтида battle integrity хавфи | Protocol state machine ва integration tests | 2–8 players; disconnect/reconnect; stale message; restart |
+| WWB-006 | P2 | `package.json` | `test` script ва dependency lockfile йўқ | Repeatable build/regression тестлар чекланган | Lockfile ва CI тест pipeline'ни алоҳида V8.9 branch'да қўшиш | Clean install, npm test, CI reproducibility |
+| WWB-007 | P2 | `index.html` (2,767 lines; ~1.81 MB) | Frontend HTML/CSS/JS бир катта файлда | Таъмирлаш, regression isolation ва code review мураккаб | Test билан қадамма-қадам extraction режаси | UI regression screenshots + smoke tests |
+| WWB-008 | P2 | `server.js:24-29`, `72-75`, `123-126` | Request body limit ошса `req.destroy()` қилинади; аниқ 413 response йўқ | Клиент учун тушунарсиз connection reset | Content-Length ва stream limit текшириб 413 JSON қайтариш | Oversized request -> 413, сервер ишлашда давом этади |
+| WWB-009 | P2 | `server.js:183-190` | Фақат айрим security headers ўрнатилган; CSP/HSTS/frame policy/CORS policy source'да кўринмади | Browser security policy yetarli эмаслиги мумкин | Reverse-proxy/HTTPS context билан security headers матрицаси | Header inspection + CSP report-only regression |
+| WWB-010 | P2 | `words.json`, `words.csv` | 132 та сўз бор; content review, source/license ва full CEFR metadata тасдиқланмаган | Таълим сифати ва coverage етарли эмас | Контент QA workflow, meanings/examples/sources/license | Duplicate/translation/naturalness/level audit |
+| WWB-011 | P3 | `package.json:2-6`; `server.js:11,454`; README files | Версия ва service description'ларда V6/V7 ёрлиқлари сақланган | Оператор/девелоперда версия адашиши мумкин | Version metadata ва docs бирхиллаштириш | Release metadata consistency check |
+
+Priority'лар source-based risk даражаси. Улар productionда эксплуатация исботланган дегани эмас.
